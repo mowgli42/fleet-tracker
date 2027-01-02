@@ -16,7 +16,7 @@ fi
 
 : >"${CHECKOUT_ARTIFACTS}/pids.txt"
 
-npm run dev -- --host 127.0.0.1 --port "${PORT}" --strictPort \
+setsid npm run dev -- --host 127.0.0.1 --port "${PORT}" --strictPort \
   >>"${CHECKOUT_ARTIFACTS}/dev.log" 2>&1 &
 echo $! >>"${CHECKOUT_ARTIFACTS}/pids.txt"
 
