@@ -6,14 +6,14 @@ pids_file="${CHECKOUT_ARTIFACTS:-}/pids.txt"
 
 while read -r pid; do
   [[ -n "$pid" ]] || continue
-  kill "$pid" 2>/dev/null || true
+  kill -- -"${pid}" 2>/dev/null || true
 done <"$pids_file"
 
 sleep 0.5
 
 while read -r pid; do
   [[ -n "$pid" ]] || continue
-  kill -9 "$pid" 2>/dev/null || true
+  kill -9 -- -"${pid}" 2>/dev/null || true
 done <"$pids_file"
 
 rm -f "$pids_file"
